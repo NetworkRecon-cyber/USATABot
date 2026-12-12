@@ -98,11 +98,11 @@ class AlertsCog(commands.Cog):
         })
 
     # ── Slash commands ─────────────────────────────────────────────────────
-    alert = app_commands.Group(name="alert", description="ATA Integrated Alert System")
+    alert = app_commands.Group(name="alert", description="Advanced Technologies and Applications Integrated Alert System")
     alert_channel = app_commands.Group(name="channel", description="Manage alert channels", parent=alert)
 
     # /alert opcon
-    @alert.command(name="opcon", description="[ADMIN] Set the ATA OPCON level (1-5).")
+    @alert.command(name="opcon", description="[ADMIN] Set the Advanced Technologies and Applications OPCON level (1-5).")
     @app_commands.describe(level="OPCON level: 1=Critical 2=High 3=Elevated 4=Guarded 5=Normal", message="Optional situation report")
     async def opcon(self, interaction: discord.Interaction, level: int, message: str = None):
         actor_row = db.get_personnel(interaction.user.id)
@@ -129,7 +129,7 @@ class AlertsCog(commands.Cog):
         )
 
     # /alert biosec
-    @alert.command(name="biosec", description="[ADMIN] Set the ATA BIOSEC level (1-5).")
+    @alert.command(name="biosec", description="[ADMIN] Set the Advanced Technologies and Applications BIOSEC level (1-5).")
     @app_commands.describe(level="BIOSEC level: 1=Breach 2=Detected 3=Suspected 4=Elevated 5=Clear", message="Optional situation report")
     async def biosec(self, interaction: discord.Interaction, level: int, message: str = None):
         actor_row = db.get_personnel(interaction.user.id)
@@ -173,7 +173,7 @@ class AlertsCog(commands.Cog):
             ); return
 
         rows = db.get_alert_log(limit=15)
-        embed = discord.Embed(title="ATA Alert Log — Recent 15", color=0x1a3a6b)
+        embed = discord.Embed(title="Advanced Technologies and Applications Alert Log — Recent 15", color=0x1a3a6b)
         if not rows:
             embed.description = "*No alerts issued yet.*"
         else:
@@ -190,7 +190,7 @@ class AlertsCog(commands.Cog):
         await interaction.response.send_message(embed=embed, ephemeral=True)
 
     # /alert channel add
-    @alert_channel.command(name="add", description="[ADMIN] Register this channel to receive ATA alerts.")
+    @alert_channel.command(name="add", description="[ADMIN] Register this channel to receive Advanced Technologies and Applications alerts.")
     @app_commands.describe(
         min_clearance="Minimum clearance major version required (1-10, default 1)",
         types="Alert types to receive: OPCON, BIOSEC, or OPCON,BIOSEC (default all)"
@@ -228,7 +228,7 @@ class AlertsCog(commands.Cog):
         await interaction.response.send_message(embed=embed)
 
     # /alert channel remove
-    @alert_channel.command(name="remove", description="[ADMIN] Unregister this channel from ATA alerts.")
+    @alert_channel.command(name="remove", description="[ADMIN] Unregister this channel from Advanced Technologies and Applications alerts.")
     async def channel_remove(self, interaction: discord.Interaction):
         actor_row = db.get_personnel(interaction.user.id)
         if not is_admin(interaction.user, actor_row):
@@ -241,7 +241,7 @@ class AlertsCog(commands.Cog):
         await interaction.response.send_message(
             embed=discord.Embed(
                 title="✅ Channel Removed",
-                description=f"{interaction.channel.mention} will no longer receive ATA alerts.",
+                description=f"{interaction.channel.mention} will no longer receive Advanced Technologies and Applications alerts.",
                 color=0x33CC66
             )
         )

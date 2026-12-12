@@ -1,4 +1,4 @@
-# ATA Clearance Registry — Discord Bot
+# Advanced Technologies and Applications Clearance Registry — Discord Bot
 
 A Discord bot for the **Advanced Technologies and Applications** fictional security clearance system, featuring all 47 echelons from `1.0.0` to `10.0.0`.
 
@@ -12,7 +12,7 @@ A Discord bot for the **Advanced Technologies and Applications** fictional secur
 
 ### 2. Create your Discord bot
 1. Go to https://discord.com/developers/applications
-2. Click **New Application** → name it (e.g. `ATA Registry`)
+2. Click **New Application** → name it (e.g. `Advanced Technologies and Applications Registry`)
 3. Go to **Bot** tab → click **Add Bot**
 4. Under **Privileged Gateway Intents**, enable **Server Members Intent**
 5. Copy your **Token** (keep it secret)
@@ -85,13 +85,13 @@ ata_bot/
 
 ---
 
-## Adding the ATA seal image
+## Adding the Advanced Technologies and Applications seal image
 
 In `utils/embeds.py`, replace the placeholder URL:
 ```python
 ATA_ICON = "https://i.imgur.com/PLACEHOLDER.png"
 ```
-Upload your ATA seal PNG to imgur or any image host and paste the direct link.
+Upload your Advanced Technologies and Applications seal PNG to imgur or any image host and paste the direct link.
 
 ---
 

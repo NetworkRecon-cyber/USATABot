@@ -1,5 +1,5 @@
 """
-bot.py — ATA Clearance Registry Discord Bot
+bot.py — Advanced Technologies and Applications Clearance Registry Discord Bot
 
 Setup:
   1. pip install discord.py

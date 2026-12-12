@@ -67,7 +67,7 @@ def biosec_embed(level: int, message: str, issued_by: str, old_level: int = None
 
 def alertstatus_embed(opcon_row, biosec_row) -> discord.Embed:
     embed = discord.Embed(
-        title="ATA Alert Status — Current Standing Levels",
+        title="Advanced Technologies and Applications Alert Status — Current Standing Levels",
         color=0x1a3a6b,
     )
 

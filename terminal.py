@@ -1,5 +1,5 @@
 """
-terminal.py — ATA Clearance Registry Terminal Interface
+terminal.py — Advanced Technologies and Applications Clearance Registry Terminal Interface
 Boot sequence, login, and interactive CLI.
 Run: python terminal.py
 """

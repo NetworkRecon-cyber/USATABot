@@ -1,4 +1,4 @@
--- ATA Clearance Registry Schema
+-- Advanced Technologies and Applications Clearance Registry Schema
 
 CREATE TABLE IF NOT EXISTS alert_status (
     id          INTEGER PRIMARY KEY AUTOINCREMENT,

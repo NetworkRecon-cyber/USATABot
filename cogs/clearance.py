@@ -1,5 +1,5 @@
 """
-cogs/clearance.py — ATA clearance slash commands
+cogs/clearance.py — Advanced Technologies and Applications clearance slash commands
 
 Commands:
   /clearance whoami           — your own clearance card
@@ -56,42 +56,42 @@ class ClearanceCog(commands.Cog):
     def __init__(self, bot: commands.Bot):
         self.bot = bot
 
-    clearance = app_commands.Group(name="clearance", description="ATA Security Clearance Registry")
+    clearance = app_commands.Group(name="clearance", description="Advanced Technologies and Applications Security Clearance Registry")
 
     # ── /clearance whoami ──────────────────────────────────────────────────
-    @clearance.command(name="whoami", description="Display your ATA security clearance card.")
+    @clearance.command(name="whoami", description="Display your Advanced Technologies and Applications security clearance card.")
     async def whoami(self, interaction: discord.Interaction):
         row = db.get_personnel(interaction.user.id)
         if not row:
             await interaction.response.send_message(
-                embed=error_embed("You are not enrolled in the ATA clearance registry. Ask an administrator to enroll you."),
+                embed=error_embed("You are not enrolled in the Advanced Technologies and Applications clearance registry. Ask an administrator to enroll you."),
                 ephemeral=True,
             )
             return
         await interaction.response.send_message(embed=clearance_card(row), ephemeral=True)
 
     # ── /clearance check ──────────────────────────────────────────────────
-    @clearance.command(name="check", description="Check another user's ATA clearance.")
+    @clearance.command(name="check", description="Check another user's Advanced Technologies and Applications clearance.")
     @app_commands.describe(user="The user to check")
     async def check(self, interaction: discord.Interaction, user: discord.Member):
         actor_row = db.get_personnel(interaction.user.id)
         if not actor_row or actor_row["status"] != "ACTIVE":
             await interaction.response.send_message(
-                embed=error_embed("You must be an active ATA personnel member to query the registry."),
+                embed=error_embed("You must be an active Advanced Technologies and Applications personnel member to query the registry."),
                 ephemeral=True,
             )
             return
         row = db.get_personnel(user.id)
         if not row:
             await interaction.response.send_message(
-                embed=error_embed(f"{user.display_name} is not enrolled in the ATA clearance registry."),
+                embed=error_embed(f"{user.display_name} is not enrolled in the Advanced Technologies and Applications clearance registry."),
                 ephemeral=True,
             )
             return
         await interaction.response.send_message(embed=clearance_card(row))
 
     # ── /clearance tier ───────────────────────────────────────────────────
-    @clearance.command(name="tier", description="Get information about a specific ATA echelon tier.")
+    @clearance.command(name="tier", description="Get information about a specific Advanced Technologies and Applications echelon tier.")
     @app_commands.describe(echelon="Echelon version string, e.g. 4.3.0")
     async def tier(self, interaction: discord.Interaction, echelon: str):
         if not is_valid_echelon(echelon):
@@ -104,7 +104,7 @@ class ClearanceCog(commands.Cog):
         await interaction.response.send_message(embed=tier_info_embed(echelon))
 
     # ── /clearance tiers ──────────────────────────────────────────────────
-    @clearance.command(name="tiers", description="List all ATA echelon tiers.")
+    @clearance.command(name="tiers", description="List all Advanced Technologies and Applications echelon tiers.")
     async def tiers(self, interaction: discord.Interaction):
         tiers = load_tiers()
         lines = [f"`{t['v']}` — {t['label']}" for t in tiers]
@@ -113,7 +113,7 @@ class ClearanceCog(commands.Cog):
         embeds = []
         for i, chunk in enumerate(chunks):
             e = discord.Embed(
-                title=f"ATA Echelon Registry — All Tiers (Page {i+1}/{len(chunks)})",
+                title=f"Advanced Technologies and Applications Echelon Registry — All Tiers (Page {i+1}/{len(chunks)})",
                 description="\n".join(chunk),
                 color=0x1a3a6b,
             )
@@ -122,7 +122,7 @@ class ClearanceCog(commands.Cog):
         await interaction.response.send_message(embeds=embeds[:5])  # Discord max 5 embeds
 
     # ── /clearance enroll ─────────────────────────────────────────────────
-    @clearance.command(name="enroll", description="[ADMIN] Enroll a user in the ATA registry at echelon 1.0.0.")
+    @clearance.command(name="enroll", description="[ADMIN] Enroll a user in the Advanced Technologies and Applications registry at echelon 1.0.0.")
     @app_commands.describe(user="The user to enroll")
     async def enroll(self, interaction: discord.Interaction, user: discord.Member):
         actor_row = db.get_personnel(interaction.user.id)
@@ -140,11 +140,11 @@ class ClearanceCog(commands.Cog):
             return
         row = db.enroll_personnel(user.id, user.display_name, interaction.user.id)
         await interaction.response.send_message(
-            embed=success_embed(f"{user.mention} enrolled in the ATA registry at echelon `1.0.0 — General Access`."),
+            embed=success_embed(f"{user.mention} enrolled in the Advanced Technologies and Applications registry at echelon `1.0.0 — General Access`."),
         )
 
     # ── /clearance grant ──────────────────────────────────────────────────
-    @clearance.command(name="grant", description="[ADMIN] Grant or upgrade a user's ATA clearance echelon.")
+    @clearance.command(name="grant", description="[ADMIN] Grant or upgrade a user's Advanced Technologies and Applications clearance echelon.")
     @app_commands.describe(
         user="The user to update",
         echelon="Target echelon, e.g. 4.3.0",
@@ -191,7 +191,7 @@ class ClearanceCog(commands.Cog):
         )
 
     # ── /clearance revoke ─────────────────────────────────────────────────
-    @clearance.command(name="revoke", description="[ADMIN] Permanently revoke a user's ATA clearance.")
+    @clearance.command(name="revoke", description="[ADMIN] Permanently revoke a user's Advanced Technologies and Applications clearance.")
     @app_commands.describe(user="The user to revoke", reason="Reason for revocation")
     async def revoke(self, interaction: discord.Interaction, user: discord.Member, reason: str = None):
         actor_row = db.get_personnel(interaction.user.id)
@@ -213,7 +213,7 @@ class ClearanceCog(commands.Cog):
         await interaction.response.send_message(embed=success_embed(msg))
 
     # ── /clearance suspend ────────────────────────────────────────────────
-    @clearance.command(name="suspend", description="[ADMIN] Temporarily suspend a user's ATA clearance.")
+    @clearance.command(name="suspend", description="[ADMIN] Temporarily suspend a user's Advanced Technologies and Applications clearance.")
     @app_commands.describe(user="The user to suspend", reason="Reason for suspension")
     async def suspend(self, interaction: discord.Interaction, user: discord.Member, reason: str = None):
         actor_row = db.get_personnel(interaction.user.id)
@@ -235,7 +235,7 @@ class ClearanceCog(commands.Cog):
         await interaction.response.send_message(embed=success_embed(msg))
 
     # ── /clearance reinstate ──────────────────────────────────────────────
-    @clearance.command(name="reinstate", description="[ADMIN] Reinstate a suspended user's ATA clearance.")
+    @clearance.command(name="reinstate", description="[ADMIN] Reinstate a suspended user's Advanced Technologies and Applications clearance.")
     @app_commands.describe(user="The user to reinstate")
     async def reinstate(self, interaction: discord.Interaction, user: discord.Member):
         actor_row = db.get_personnel(interaction.user.id)
@@ -256,7 +256,7 @@ class ClearanceCog(commands.Cog):
         )
 
     # ── /clearance list ───────────────────────────────────────────────────
-    @clearance.command(name="list", description="[ADMIN] View the full ATA personnel registry.")
+    @clearance.command(name="list", description="[ADMIN] View the full Advanced Technologies and Applications personnel registry.")
     @app_commands.describe(page="Page number (default 1)")
     async def list_cmd(self, interaction: discord.Interaction, page: int = 1):
         actor_row = db.get_personnel(interaction.user.id)

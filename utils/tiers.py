@@ -1,5 +1,5 @@
 """
-utils/tiers.py — helpers for ATA echelon tier data
+utils/tiers.py — helpers for Advanced Technologies and Applications echelon tier data
 """
 
 import json

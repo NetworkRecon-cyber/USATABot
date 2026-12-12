@@ -1,5 +1,5 @@
 """
-db/database.py — ATA Clearance Registry database helpers
+db/database.py — Advanced Technologies and Applications Clearance Registry database helpers
 """
 
 import sqlite3

@@ -1,12 +1,12 @@
 """
-utils/embeds.py — Discord embed builders for ATA clearance cards
+utils/embeds.py — Discord embed builders for Advanced Technologies and Applications clearance cards
 """
 
 import discord
 from datetime import datetime
 from utils.tiers import get_tier, tier_label, status_emoji, echelon_index, load_tiers
 
-ATA_ICON = "https://i.imgur.com/tMKty7ph.jpg"  # Replace with your hosted ATA seal URL
+ATA_ICON = "https://i.imgur.com/tMKty7ph.jpg"  # Replace with your hosted Advanced Technologies and Applications seal URL
 ATA_FOOTER = "Advanced Technologies and Applications  •  Personnel Security Registry"
 
 
@@ -26,7 +26,7 @@ def clearance_card(row, requester: discord.Member | None = None) -> discord.Embe
     is_director = row["echelon"] == "10.0.0"
 
     embed = discord.Embed(
-        title=f"{'👑 ' if is_director else ''}ATA Security Clearance — {row['username']}  |  {row['discord_id']}",
+        title=f"{'👑 ' if is_director else ''}Advanced Technologies and Applications Security Clearance — {row['username']}  |  {row['discord_id']}",
         color=color,
     )
     embed.set_thumbnail(url=ATA_ICON)
@@ -83,7 +83,7 @@ def tier_info_embed(version: str) -> discord.Embed:
 def registry_embed(rows: list, page: int, total_pages: int) -> discord.Embed:
     """Paginated personnel registry listing."""
     embed = discord.Embed(
-        title="ATA Personnel Security Registry",
+        title="Advanced Technologies and Applications Personnel Security Registry",
         color=0x1a3a6b,
     )
     embed.set_thumbnail(url=ATA_ICON)
@@ -103,7 +103,7 @@ def registry_embed(rows: list, page: int, total_pages: int) -> discord.Embed:
 
 def audit_embed(rows: list, target_name: str | None = None) -> discord.Embed:
     """Audit log embed."""
-    title = f"Audit Log — {target_name}" if target_name else "ATA Audit Log (Recent)"
+    title = f"Audit Log — {target_name}" if target_name else "Advanced Technologies and Applications Audit Log (Recent)"
     embed = discord.Embed(title=title, color=0x2c2c2c)
 
     if not rows:
