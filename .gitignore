@@ -1,0 +1,18 @@
+# Secrets (bot token lives here)
+.env
+
+# Runtime data (personnel records, terminal logins, alert queue)
+db/ata.db
+db/terminal_users.json
+db/alert_queue.json
+
+# Logs / caches
+*.log
+__pycache__/
+*.pyc
+
+# Junk
+{cogs,db,data}/
+terminal_backup.py
+ata_bot.txt
+*.zip
